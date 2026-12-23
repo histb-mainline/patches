@@ -25,8 +25,8 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
  drivers/media/platform/Makefile               |    1 +
  drivers/media/platform/hisilicon/Kconfig      |   23 +
  drivers/media/platform/hisilicon/Makefile     |    2 +
- drivers/media/platform/hisilicon/histb-jpgd.c | 1819 +++++++++++++++++
- 5 files changed, 1846 insertions(+)
+ drivers/media/platform/hisilicon/histb-jpgd.c | 1820 +++++++++++++++++
+ 5 files changed, 1847 insertions(+)
 
 --- a/drivers/media/platform/Kconfig
 +++ b/drivers/media/platform/Kconfig
@@ -81,7 +81,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +obj-$(CONFIG_VIDEO_HISTB_JPGD) += histb-jpgd.o
 --- /dev/null
 +++ b/drivers/media/platform/hisilicon/histb-jpgd.c
-@@ -0,0 +1,1819 @@
+@@ -0,0 +1,1820 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * JPEG decoder (JPGD) for HiSilicon Hi3798MV100.
@@ -1901,3 +1901,4 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +
 +MODULE_DESCRIPTION("HiSilicon Hi3798MV100 JPEG decoder driver");
 +MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("DMA_BUF");

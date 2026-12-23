@@ -20,12 +20,12 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 ---
  drivers/media/platform/hisilicon/Kconfig      |   20 +
  drivers/media/platform/hisilicon/Makefile     |    1 +
- drivers/media/platform/hisilicon/histb-jpge.c | 1732 +++++++++++++++++
- 3 files changed, 1753 insertions(+)
+ drivers/media/platform/hisilicon/histb-jpge.c | 1733 +++++++++++++++++
+ 3 files changed, 1754 insertions(+)
 
 --- /dev/null
 +++ b/drivers/media/platform/hisilicon/histb-jpge.c
-@@ -0,0 +1,1732 @@
+@@ -0,0 +1,1733 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * JPEG encoder (JPGE) for HiSilicon Hi3798MV100.
@@ -1758,6 +1758,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +
 +MODULE_DESCRIPTION("HiSilicon Hi3798MV100 JPEG encoder driver");
 +MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("DMA_BUF");
 --- a/drivers/media/platform/hisilicon/Kconfig
 +++ b/drivers/media/platform/hisilicon/Kconfig
 @@ -21,3 +21,23 @@ config VIDEO_HISTB_JPGD

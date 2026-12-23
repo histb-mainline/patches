@@ -26,7 +26,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
  drivers/media/platform/hisilicon/Makefile     |    1 +
  .../platform/hisilicon/histb-vdec/Kconfig     |   27 +
  .../platform/hisilicon/histb-vdec/Makefile    |    7 +
- .../hisilicon/histb-vdec/histb_vdec_core.c    | 1066 +++++++++++
+ .../hisilicon/histb-vdec/histb_vdec_core.c    | 1067 +++++++++++
  .../hisilicon/histb-vdec/histb_vdec_core.h    |  217 +++
  .../hisilicon/histb-vdec/histb_vdec_v2.h      |  414 +++++
  .../hisilicon/histb-vdec/histb_vdec_v2_drv.c  | 1149 ++++++++++++
@@ -35,7 +35,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
  .../hisilicon/histb-vdec/histb_vdec_v2_regs.h |  154 ++
  .../histb-vdec/histb_vdec_v2_tables_h264.h    |  204 +++
  .../histb-vdec/histb_vdec_v2_tables_hevc.h    |   60 +
- 13 files changed, 5040 insertions(+)
+ 13 files changed, 5041 insertions(+)
  create mode 100644 drivers/media/platform/hisilicon/histb-vdec/Kconfig
  create mode 100644 drivers/media/platform/hisilicon/histb-vdec/Makefile
  create mode 100644 drivers/media/platform/hisilicon/histb-vdec/histb_vdec_core.c
@@ -108,7 +108,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +histb-vdec-y += histb_vdec_v2_h264.o
 --- /dev/null
 +++ b/drivers/media/platform/hisilicon/histb-vdec/histb_vdec_core.c
-@@ -0,0 +1,1066 @@
+@@ -0,0 +1,1067 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * V4L2 mem2mem core of the HiSilicon HiSTB stateless video decoders.
@@ -1175,6 +1175,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +MODULE_AUTHOR("David Yang <mmyangfl@gmail.com>");
 +MODULE_DESCRIPTION("HiSilicon HiSTB stateless video decoder driver");
 +MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("DMA_BUF");
 --- /dev/null
 +++ b/drivers/media/platform/hisilicon/histb-vdec/histb_vdec_core.h
 @@ -0,0 +1,217 @@

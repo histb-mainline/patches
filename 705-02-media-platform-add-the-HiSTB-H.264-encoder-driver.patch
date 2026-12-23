@@ -19,9 +19,9 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
  .../platform/hisilicon/histb-venc/Kconfig     |   22 +
  .../platform/hisilicon/histb-venc/Makefile    |    5 +
  .../hisilicon/histb-venc/histb-venc.h         |   36 +
- .../hisilicon/histb-venc/histb_venc_core.c    |  108 +
+ .../hisilicon/histb-venc/histb_venc_core.c    |  109 +
  .../hisilicon/histb-venc/histb_venc_v2.c      | 2639 +++++++++++++++++
- 7 files changed, 2813 insertions(+)
+ 7 files changed, 2814 insertions(+)
 
 --- a/drivers/media/platform/hisilicon/Kconfig
 +++ b/drivers/media/platform/hisilicon/Kconfig
@@ -116,7 +116,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +#endif /* __HISTB_VENC_H__ */
 --- /dev/null
 +++ b/drivers/media/platform/hisilicon/histb-venc/histb_venc_core.c
-@@ -0,0 +1,108 @@
+@@ -0,0 +1,109 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * HiSilicon HiSTB video encoder driver.
@@ -225,6 +225,7 @@ Signed-off-by: David Yang <mmyangfl@gmail.com>
 +MODULE_AUTHOR("David Yang <mmyangfl@gmail.com>");
 +MODULE_DESCRIPTION("HiSilicon HiSTB H.264 encoder driver");
 +MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("DMA_BUF");
 --- /dev/null
 +++ b/drivers/media/platform/hisilicon/histb-venc/histb_venc_v2.c
 @@ -0,0 +1,2639 @@
